@@ -58,3 +58,36 @@ Author: Talha Yasir
 The [successful CPU evaluation run](https://github.com/TalhaYasir/rag-dense-assignment/actions/runs/46649450926) tested commit `17ef7adcb3f008797f035e8e5205a644ff5f75c5`. Expected sources appeared in the top three for 6/6 questions; the literal expected-answer substring check passed for 5/6. Full inputs, evidence, prompts and generated answers are included under `examples/`. Model weights and cached indexes are intentionally excluded from Git.
 
 The password answer is `30 minutes`, while the literal expected string is `thirty minutes`; that valid numeric equivalent is counted as a substring failure. These examples demonstrate both retrieval and actual generation, while illustrating the limits of this small generator and simple automated metric. Verification metadata identifies the tested code; the later results-only commit skips CI to avoid a redundant model run.
+
+## OpenAI API option
+
+`rag_openai.py` adds OpenAI embeddings and generation while retaining this repository's retrieval method. The dense repository uses cosine search; the hybrid repository combines dense search with BM25 and Reciprocal Rank Fusion. The original local-model command `rag.py` and its recorded results remain available.
+
+```text
+Documents -> chunks -> text-embedding-3-small -> separate OpenAI vector cache
+Question -> OpenAI embedding -> dense search (plus BM25/RRF in hybrid)
+         -> three source passages -> Responses API / gpt-4.1-mini -> answer
+```
+
+Install the lightweight OpenAI dependencies in a Python virtual environment:
+
+```powershell
+python -m pip install -r requirements-openai.txt
+```
+
+Configure `OPENAI_API_KEY` securely in your terminal environment before running. Never paste a real key into source code, commands saved in a repository, or example outputs. The SDK reads this variable automatically. The existing `.gitignore` excludes `.env`, but this program does not load `.env` files. No API credential is included here.
+
+```powershell
+python rag_openai.py "How much does colour printing cost per page?" --output examples/openai_answer.json
+python rag_openai.py --evaluate --output examples/openai_evaluation.json
+python rag_openai.py "Where is Power BI Desktop available?" --retrieve-only
+python -m unittest test_openai_option.py -v
+```
+
+Both embedding requests and generation requests use the OpenAI API and may incur charges. Retrieval-only still calls the embeddings API for the question. The API receives the document chunks for indexing and the selected passages/question for generation. Generation requests set `store=False`; this does not mean that no data leaves your machine. Indexes are kept in `index/openai/`, separate from MiniLM, with a fingerprint covering document content and the embedding model. Changing the embedding model rebuilds the cache. Use `--rebuild` to force reindexing. `--model` can select another Responses-compatible generation model; the configured request parameters must be supported by the selected model.
+
+**Verification status:** No live OpenAI API call was made for this submission, at the user's request. The tests use the actual OpenAI Python SDK with an offline HTTP mock. They verify response parsing, dense versus hybrid selection, cache invalidation, missing-key behaviour and retrieval-only behaviour. Fixture answers are test data, never reported as model-generated evaluation results. `examples/evaluation.json` still contains the earlier real MiniLM/FLAN-T5 CPU run. Run the OpenAI evaluation command after configuring your own key to obtain separate live results.
+
+This option uses the generator to judge whether evidence answers the question; it does not reuse the local model's uncalibrated cosine refusal threshold. Retrieved sources are returned separately and do not guarantee answer faithfulness. The supplied corpus is fictional coursework material.
+
+Official references: [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create), [embeddings guide](https://developers.openai.com/api/docs/guides/embeddings), [GPT-4.1 mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini), [text-embedding-3-small](https://developers.openai.com/api/docs/models/text-embedding-3-small).
