@@ -1,0 +1,56 @@
+{
+  "approach": "dense",
+  "question": "How many books can a student borrow at a time?",
+  "answer": "six",
+  "generator": "google/flan-t5-small",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "sources": [
+    {
+      "id": "library.md:0",
+      "source": "library.md",
+      "title": "Library borrowing",
+      "text": "Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays.",
+      "start_word": 0,
+      "cosine": 0.5815579891204834,
+      "rrf": null
+    },
+    {
+      "id": "equipment.md:0",
+      "source": "equipment.md",
+      "title": "Equipment loans",
+      "text": "Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop.",
+      "start_word": 0,
+      "cosine": 0.5166733860969543,
+      "rrf": null
+    },
+    {
+      "id": "printing.md:0",
+      "source": "printing.md",
+      "title": "Printing service",
+      "text": "Black-and-white printing costs five credits per page. Colour printing costs twenty credits per page. Each student receives one hundred printing credits at the beginning of a semester. Unused credits do not carry over to the next semester. Students can buy additional credits from the finance office. Duplex printing is available in the library computer room. Report paper jams to the library assistant instead of opening the printer. Printing credits cannot be exchanged for cash.",
+      "start_word": 0,
+      "cosine": 0.41591188311576843,
+      "rrf": null
+    }
+  ],
+  "retrieval_trace": {
+    "dense_ranking": [
+      "library.md:0",
+      "equipment.md:0",
+      "printing.md:0",
+      "room.md:0",
+      "backup.md:0",
+      "accessibility.md:0",
+      "coursework.md:0",
+      "wifi.md:0",
+      "lab.md:0",
+      "password.md:0"
+    ]
+  },
+  "prompt": "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays. Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop. Black-and-white printing costs five credits per page. Colour printing costs twenty credits per page. Each student receives one hundred printing credits at the beginning of a semester. Unused credits do not carry over to the next semester. Students can buy additional credits from the finance office. Duplex printing is available in the library computer room. Report paper jams to the library assistant instead of opening the printer. Printing credits cannot be exchanged for cash.\n\nQuestion: How many books can a student borrow at a time?\nAnswer:",
+  "seconds": 2.596,
+  "expected_source": "library.md",
+  "expected_answer": "six",
+  "source_hit_at_3": true,
+  "answer_contains_expected": true
+}

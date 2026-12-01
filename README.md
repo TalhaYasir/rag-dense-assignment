@@ -52,3 +52,9 @@ FLAN-T5-small is a compact teaching model: it can omit details or produce unsupp
 Both coursework repositories use the same corpus, chunker, embeddings, generator and questions. The controlled difference is retrieval: dense-only versus dense plus BM25 with rank fusion. Hybrid search adds sparse indexing and can help exact phrase queries, but improvement is not guaranteed. This makes the two retrieval architectures directly comparable.
 
 Author: Talha Yasir
+
+## Recorded verification
+
+The [successful CPU evaluation run](https://github.com/TalhaYasir/rag-dense-assignment/actions/runs/46649450926) tested commit `17ef7adcb3f008797f035e8e5205a644ff5f75c5`. Expected sources appeared in the top three for 6/6 questions; the literal expected-answer substring check passed for 5/6. Full inputs, evidence, prompts and generated answers are included under `examples/`. Model weights and cached indexes are intentionally excluded from Git.
+
+The password answer is `30 minutes`, while the literal expected string is `thirty minutes`; that valid numeric equivalent is counted as a substring failure. These examples demonstrate both retrieval and actual generation, while illustrating the limits of this small generator and simple automated metric. Verification metadata identifies the tested code; the later results-only commit skips CI to avoid a redundant model run.
